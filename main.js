@@ -23,6 +23,7 @@
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? 'Close' : 'Menu';
       menu.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });

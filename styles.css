@@ -425,8 +425,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .site-head { background: var(--crema); padding-block: 14px; }
   .js .home .wordmark { opacity: 1; visibility: visible; }
   .menu-btn { display: block; }
-  .menu { position: fixed; inset: 57px 0 auto 0; background: var(--crema);
+  .menu { position: fixed; inset: 57px 0 0 0; background: var(--crema); overflow-y: auto; overscroll-behavior: contain;
     padding: 12px var(--m) 28px; display: none; }
+  .menu-open, .menu-open body { overflow: hidden; }
   .menu.is-open { display: block; }
   .menu ul { flex-direction: column; gap: 0; }
   .menu a, .sub-btn { display: block; font: 400 1.6rem/1 var(--f-title); text-transform: uppercase; padding: 14px 0; background: none; }
@@ -450,7 +451,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .about__text, .contact__head { grid-column: 1 / -1; position: static; }
   .about__photo { grid-column: 1 / -1; grid-row: 1; position: static; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .strip .ph:last-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .strip .ph:last-child { grid-column: 1 / -1; width: calc(50% - var(--gap) / 2); justify-self: center; }
 
   .ch--casa .ch__a { grid-column: 1 / span 8; }
   .ch--casa .ch__b { grid-column: 6 / span 7; margin-top: -20%; }
@@ -497,15 +498,22 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 /* Inicio: mosaico de cuatro huecos; cada hueco cambia de foto cada 5 s */
+/* Las medidas salen de las fotos: laterales 2:3, centrales 3:2, así nada se recorta.
+   --H es la altura del mosaico: la que cabe en pantalla a lo alto y a lo ancho. */
 .mosaic {
-  height: 100svh; padding: 88px clamp(16px, 1.8vw, 28px) clamp(16px, 1.8vw, 28px);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 24px);
+  --g: clamp(12px, 1.6vw, 24px);
+  --px: clamp(16px, 1.8vw, 28px);
+  --H: min(calc(100svh - 88px - var(--px)), calc((100vw - 2 * var(--px) - 1.25 * var(--g)) / 2.08334));
+  height: 100svh; padding: 88px var(--px) var(--px);
+  display: grid; align-content: center; justify-content: center;
+  grid-template-columns: calc(var(--H) * 2 / 3) calc((var(--H) - var(--g)) * .75) calc(var(--H) * 2 / 3);
+  grid-template-rows: repeat(2, calc((var(--H) - var(--g)) / 2));
+  gap: var(--g);
 }
-[data-slot] { position: relative; min-height: 0; overflow: hidden; background: var(--arena); }
+[data-slot] { position: relative; min-height: 0; overflow: hidden; }
 [data-slot] .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
 [data-slot] .ph.is-on { opacity: 1; }
-[data-slot] img { width: 100%; height: 100%; object-fit: cover; }
+[data-slot] img { width: 100%; height: 100%; object-fit: contain; }
 .mosaic__a { grid-column: 1; grid-row: 1 / span 2; }
 .mosaic__b { grid-column: 2; grid-row: 1; }
 .mosaic__c { grid-column: 2; grid-row: 2; }
@@ -519,7 +527,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 @media (max-width: 899px) {
   body.home { height: auto; overflow: visible; }
-  .mosaic { height: auto; padding-top: 72px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .mosaic { height: auto; padding-top: 72px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-content: start; justify-content: stretch; }
   .mosaic__a, .mosaic__d { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 2 / 3; }
   .mosaic__b, .mosaic__c { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+}
+
+/* Móvil: las horizontales de dos en dos se apilan a todo el ancho; las verticales siguen en pareja.
+   Menos aire entre filas, y los huecos de bodas aún por llegar no se muestran. */
+@media (max-width: 599px) {
+  .sp .g { margin-bottom: var(--gap); }
+  .g--ph > .ph:nth-of-type(1), .g--ph > .ph:nth-of-type(2) { grid-column: 1 / -1; }
+  .g--single > .ph { grid-column: 2 / span 10; }
+  .wall li:has(> .hole) { display: none; }
 }
