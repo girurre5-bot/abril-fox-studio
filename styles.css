@@ -387,6 +387,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .g--three > .ph:nth-of-type(3) { grid-column: 9 / span 4; }
 .g--full > .ph { grid-column: 1 / -1; margin-inline: calc(var(--m) * -1); }
 .g--single > .ph { grid-column: 4 / span 6; }
+.g--wide > .ph { grid-column: 2 / span 10; }
 .g--offset > .ph:nth-of-type(1) { grid-column: 2 / span 4; align-self: end; }
 .g--offset > .ph:nth-of-type(2) { grid-column: 7 / span 6; }
 .sp--film .ph img { background: transparent; }
@@ -483,6 +484,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .g--three > .ph:nth-of-type(2) { grid-column: 6 / span 7; margin-top: -10%; }
   .g--three > .ph:nth-of-type(3) { grid-column: 1 / span 8; }
   .g--single > .ph { grid-column: 1 / -1; }
+  .g--wide > .ph { grid-column: 1 / -1; }
   .g--offset > .ph:nth-of-type(1) { grid-column: 1 / span 6; }
   .g--offset > .ph:nth-of-type(2) { grid-column: 4 / span 9; }
   .lb__count { bottom: 30px; }
