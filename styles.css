@@ -533,7 +533,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 [data-slot] { position: relative; min-height: 0; overflow: hidden; }
 [data-slot] .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
 [data-slot] .ph.is-on { opacity: 1; }
-[data-slot] img { width: 100%; height: 100%; object-fit: contain; }
+/* Cada foto llena su hueco entero: si no tiene la misma proporción, se amplía lo justo y se recorta un poco, sin márgenes. */
+[data-slot] img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .mosaic__a { grid-column: 1; grid-row: 1 / span 2; }
 .mosaic__b { grid-column: 2; grid-row: 1; }
 .mosaic__c { grid-column: 2; grid-row: 2; }

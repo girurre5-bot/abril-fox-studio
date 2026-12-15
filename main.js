@@ -71,21 +71,18 @@
     requestAnimationFrame(() => requestAnimationFrame(() => mosaic.classList.add('is-in')));
     // Cada 3 s, los cuatro huecos pasan a su siguiente foto (con un pequeño desfase entre ellos).
     // Se para al pasar el ratón por encima y no arranca con reduce-motion.
-    // Las cuatro fotos cambian a la vez y siempre al mismo ritmo: antes de cada cambio se espera a que
-    // las fotos siguientes estén cargadas, y los 3 s se cuentan desde que el cambio se ve, no antes.
-    // Se para al pasar el ratón por encima o con la pestaña oculta, y no arranca con reduce-motion.
+    // Las cuatro fotos cambian a la vez y siempre al mismo ritmo, marcado por un reloj fijo (cada 3 s exactos
+    // desde el arranque), así los retrasos no se acumulan. Las fotos siguientes se cargan justo después de
+    // cada cambio. Solo se para con la pestaña oculta, y no arranca con reduce-motion.
     const slots = $$('[data-slot]', mosaic).map((el) => ({ el, figs: $$('.ph', el), k: 0 }));
     const EVERY = 3000;
-    let over = false;
-    mosaic.addEventListener('mouseenter', () => { over = true; });
-    mosaic.addEventListener('mouseleave', () => { over = false; });
     const imgOf = (s, k) => $('img', s.figs[k % s.figs.length]);
     const ready = (im) => {
       if (!im) return Promise.resolve();
       im.loading = 'eager';
-      if (im.complete && im.naturalWidth) return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
-      return new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })
-        .then(() => (im.decode ? im.decode().catch(() => {}) : null));
+      const dec = () => (im.decode ? im.decode().catch(() => {}) : null);
+      if (im.complete && im.naturalWidth) return Promise.resolve(dec());
+      return new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }).then(dec);
     };
     const nextReady = () => Promise.all(slots.map((s) => ready(imgOf(s, s.k + 1))));
     const step = (s) => {
@@ -93,14 +90,18 @@
       s.k = (s.k + 1) % s.figs.length;
       s.figs[s.k].classList.add('is-on'); s.figs[s.k].removeAttribute('aria-hidden');
     };
+    let due = 0, running = false, booted = false, pending = nextReady();
     const tick = async () => {
-      await nextReady();
-      while (over || document.hidden) await new Promise((r) => setTimeout(r, 250));
+      if (document.hidden) { running = false; return; }
+      await pending;
       slots.forEach(step);
-      nextReady(); // la tanda siguiente se carga mientras se ve esta
-      setTimeout(tick, EVERY);
+      pending = nextReady();
+      due += EVERY;
+      setTimeout(tick, Math.max(0, due - performance.now()));
     };
-    if (!reduce) Promise.all(slots.map((s) => ready(imgOf(s, 0)))).then(() => { nextReady(); setTimeout(tick, EVERY); });
+    const start = () => { if (running || !booted) return; running = true; due = performance.now() + EVERY; setTimeout(tick, EVERY); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+    if (!reduce) Promise.all(slots.map((s) => ready(imgOf(s, 0)))).then(() => { booted = true; start(); });
   }
 
   /* Entrada de la portada, cuando la foto ya ha cargado */
