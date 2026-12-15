@@ -18,6 +18,8 @@
   --linea: rgb(35 29 26 / .22);
 
   --f-title: "Lovely May", "Didot", serif;
+  /* Un solo tamaño para los títulos de página: About us, Contact, Cuestionario, Weddings, Stories. */
+  --t-page: clamp(2rem, 3.4vw, 3.2rem);
   --f-acc: "Jimmy Script", cursive;
   --f-place: "Afrah", "Didot", serif;
   --f-text: "Jost", "Futura", sans-serif;
@@ -176,16 +178,26 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* Sobre nosotros: texto a la izquierda, foto a la derecha; debajo, dos tiras de cinco fotos */
 .about { padding-block: clamp(32px, 6vh, 72px) var(--s1); align-items: start; row-gap: var(--s1); }
-.about__text { grid-column: 1 / span 6; }
-.about__title { font: 400 clamp(2rem, 3.4vw, 3.2rem)/1 var(--f-title); text-transform: uppercase; }
+.about__text { grid-column: 1 / span 7; }
+.about__title { font: 400 var(--t-page)/1 var(--f-title); text-transform: uppercase; }
 .about__sub { font: 400 clamp(1rem, 1.5vw, 1.3rem)/1.4 var(--f-title); text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); margin-top: 1.2em; max-width: 34ch; }
-.about__body { margin-top: clamp(40px, 8vh, 96px); display: grid; gap: 1.3em; max-width: 60ch; font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem); line-height: 1.8; }
+.about__body { margin-top: clamp(28px, 4vh, 48px); display: grid; gap: 1em; max-width: 66ch; font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem); line-height: 1.7; }
 .firma { width: min(240px, 60%); margin-top: 2.4em; }
 .about__text { display: flex; flex-direction: column; }
 .about__body { width: 100%; }
 .about .firma { align-self: flex-end; }
-.about__photo { grid-column: 7 / -1; }
-.about__photo img { width: 100%; height: auto; }
+/* La tira de fotomatón se queda quieta mientras se lee el texto (sticky) y, al acabar el texto,
+   sube con él antes de las tiras de fotos de abajo. Su altura cabe siempre entera en la pantalla. */
+.about__text { align-self: start; }
+.about__sub { font: 300 clamp(1.6rem, 2.6vw, 2.4rem)/1.1 var(--f-place); text-transform: none; letter-spacing: 0; color: var(--tinta); max-width: none; margin-top: .7em; }
+.about__who { font: 400 clamp(1.05rem, 1.4vw, 1.25rem)/1 var(--f-title); text-transform: uppercase; letter-spacing: .08em; margin-top: 1em; }
+/* La tira mide lo mismo que el texto, del título a la firma, y baja con él. */
+@media (min-width: 900px) {
+  .about__photo { grid-column: 8 / -1; align-self: stretch; position: relative; }
+  .about__photo .ph { position: absolute; inset: 0; display: flex; justify-content: center; }
+  .about__photo picture { height: 100%; }
+  .about__photo img { display: block; height: 100%; width: auto; max-width: none; }
+}
 .strips { grid-column: 1 / -1; display: grid; gap: clamp(12px, 1.6vw, 24px); }
 .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
 .strip .ph { aspect-ratio: 2 / 3; overflow: hidden; }
@@ -211,13 +223,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* Gallery dividida: Weddings y Stories */
 .gal { grid-column: 1 / -1; }
 .gal + .gal { margin-top: var(--s1); }
-.gal__t { font: 400 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-title); text-transform: uppercase; margin-bottom: clamp(20px, 3vh, 36px); }
+.gal__t { font: 400 var(--t-page)/1 var(--f-title); text-transform: uppercase; margin-bottom: clamp(20px, 3vh, 36px); }
 .stories { padding-top: clamp(20px, 4vh, 40px); }
 
 /* Portfolio: muro de fotos sin texto */
 .pf { padding: clamp(24px, 5vh, 56px) clamp(16px, 1.8vw, 28px) var(--s1); }
 .pf__grid { columns: 3; column-gap: clamp(12px, 1.6vw, 24px); }
 .pf__grid .ph { break-inside: avoid; margin-bottom: clamp(12px, 1.6vw, 24px); }
+.pf__grid.is-cols { columns: auto; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
 @media (max-width: 899px) { .pf__grid { columns: 2; } }
 @media (max-width: 599px) { .pf__grid { columns: 1; } }
 
@@ -301,19 +314,24 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* Contacto: foto horizontal a sangre arriba; texto y formulario debajo */
 .contact { padding-block: 0 var(--s1); align-items: start; row-gap: var(--s2); }
 .contact { padding-top: clamp(32px, 6vh, 72px); }
-.contact__head { grid-column: 1 / span 6; }
-.contact__photo { grid-column: 7 / -1; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--arena); }
-.contact__photo .ph { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
-.contact__photo .ph.is-on { opacity: 1; }
-.contact__photo img { width: 100%; height: 100%; object-fit: cover; }
+.contact__head { grid-column: 1 / span 7; }
+/* Foto fija, vertical y entera: su borde de arriba coincide con el título y el de abajo con la firma. */
+.contact__photo { grid-column: 9 / -1; align-self: start; justify-self: end; width: 100%; max-width: 460px; }
+@media (min-width: 900px) {
+  /* El bloque de texto ocupa la misma altura que la foto: el título arriba, la firma abajo y el aire repartido entre medias. */
+  .contact__head { align-self: stretch; max-width: 640px; justify-content: space-between; }
+  .contact__head > * { margin-top: 0; }
+}
+.contact__photo .ph { aspect-ratio: auto; }
+.contact__photo img { width: 100%; height: auto; display: block; }
 .contact__formt { grid-column: 1 / -1; justify-self: center; width: min(100%, 760px); margin-top: var(--s1);
-  font: 400 clamp(1.8rem, 3vw, 2.6rem)/1 var(--f-title); text-transform: uppercase; }
+  font: 400 var(--t-page)/1 var(--f-title); text-transform: uppercase; }
 .contact__body { grid-column: 1 / -1; width: min(100%, 760px); margin-inline: auto; }
 .contact__head { display: flex; flex-direction: column; }
 .firma--s { width: 150px; margin-top: 2em; align-self: flex-end; }
-.contact__title { font: 400 clamp(2.6rem, 4.6vw, 4.6rem)/1 var(--f-title); text-transform: uppercase; }
+.contact__title { font: 400 var(--t-page)/1 var(--f-title); text-transform: uppercase; }
 .contact__travel { font: 300 clamp(1.6rem, 2.6vw, 2.4rem)/1.1 var(--f-place); margin-top: .7em; }
-.contact__intro { margin-top: 1.4em; max-width: 56ch; font-size: clamp(1.02rem, 1rem + .2vw, 1.15rem); line-height: 1.7; }
+.contact__intro { display: grid; gap: .9em; margin-top: 1.4em; max-width: 56ch; font-size: clamp(1.02rem, 1rem + .2vw, 1.15rem); line-height: 1.7; }
 .form { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(16px, 2.4vw, 36px); row-gap: 1.8rem; }
 .form__req { grid-column: 1 / -1; font-size: var(--t-s); color: var(--tinta-2); }
 .field { grid-column: 1 / -1; display: grid; gap: .4rem; align-content: start; position: relative; }
@@ -345,7 +363,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .btn:hover { background: transparent; color: var(--tinta); }
 .btn[disabled] { opacity: .6; cursor: progress; }
-.contact__ig { margin-top: 1.2em; }
+.contact__ig { margin-top: 1.2em; font-size: .95rem; color: var(--tinta-2); }
 .contact .todo { background: var(--arena); }
 
 /* Pie */
@@ -449,7 +467,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .day__head, .process__img, .process__body, .words__img, .words__body,
   .places__img, .places__text, .sp__head > *, .sp__intro { grid-column: 1 / -1; }
   .about__text, .contact__head { grid-column: 1 / -1; position: static; }
-  .about__photo { grid-column: 1 / -1; grid-row: 1; position: static; }
+  .about__photo { display: none; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip .ph:last-child { grid-column: 1 / -1; width: calc(50% - var(--gap) / 2); justify-self: center; }
 
@@ -471,7 +489,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .journal__list li:nth-child(1) { grid-column: 1 / span 7; }
   .journal__list li:nth-child(2) { grid-column: 1 / -1; margin-top: var(--s2); }
   .contact__body { grid-column: 1 / -1; }
-  .contact__photo { grid-column: 1 / -1; grid-row: 1; }
+  /* Móvil: texto, foto en horizontal y cuestionario, en ese orden. */
+  .contact__photo { grid-column: 1 / -1; grid-row: auto; max-width: none; margin-top: 8px; }
+  .contact__photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 52%; }
   .form { grid-template-columns: 1fr; }
   .field--half { grid-column: 1 / -1; }
   .foot { grid-template-columns: 1fr; text-align: center; }
@@ -539,4 +559,23 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .g--ph > .ph:nth-of-type(1), .g--ph > .ph:nth-of-type(2) { grid-column: 1 / -1; }
   .g--single > .ph { grid-column: 2 / span 10; }
   .wall li:has(> .hole) { display: none; }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) { .contact__photo { grid-column: 8 / -1; } }
+
+/* Móvil: en vez de la tira larga, las cuatro fotos del fotomatón en una cuadrícula de 2 x 2, bajo el subtítulo. */
+.about__booth { display: none; }
+@media (max-width: 899px) {
+  .about__booth { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
+  .about__booth img { display: block; width: 100%; height: auto; aspect-ratio: 470 / 559; object-fit: cover; object-position: top; }
+}
+
+/* La firma y la línea de Instagram y TikTok van en la misma fila: el texto a la izquierda, la firma a la derecha. */
+.contact__end { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 1.6em; }
+.contact__end .contact__ig, .contact__end .firma--s { margin: 0; padding: 0; }
+.contact__end .firma--s { flex: none; align-self: center; }
+@media (max-width: 599px) {
+  .contact__ig span:not(.contact__dot) { display: block; }
+  .contact__dot { display: none; }
+  .contact__end .firma--s { width: 120px; }
 }
