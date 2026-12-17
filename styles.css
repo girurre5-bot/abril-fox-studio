@@ -12,6 +12,7 @@
 
 :root {
   --crema: #F6F0E6;
+  --fondo: #FFFFFF; /* fondo de todas las páginas */
   --arena: #E3D4BE;
   --tinta: #231D1A;
   --tinta-2: rgb(35 29 26 / .72);
@@ -41,7 +42,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
-  margin: 0; background: var(--crema); color: var(--tinta);
+  margin: 0; background: var(--fondo); color: var(--tinta);
   font: 300 var(--t-body)/1.65 var(--f-text);
   font-kerning: normal; text-rendering: optimizeLegibility;
 }
@@ -88,7 +89,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 18px var(--m); transition: background-color .4s, border-color .4s;
   border-bottom: 1px solid transparent;
 }
-.site-head.is-solid { background: var(--crema); }
+.site-head.is-solid { background: var(--fondo); }
 /* Logo: más grande y con un trazo fino que le da cuerpo (Lovely May solo tiene un grosor). */
 .wordmark { font: 400 clamp(1.7rem, 2.6vw, 2.5rem)/1 var(--f-title); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; -webkit-text-stroke: .045em currentColor; }
 
@@ -106,7 +107,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .sub-btn:hover { background-size: 100% 1px; }
 /* Gallery se ve igual que Portfolio, About y Contact en todos los navegadores */
 .sub-btn { -webkit-appearance: none; appearance: none; border-radius: 0; margin: 0; font-family: var(--f-text); font-size: var(--t-s); font-weight: 600; color: var(--tinta); text-transform: none; -webkit-text-fill-color: currentColor; }
-.menu .sub { position: absolute; top: calc(100% + 10px); left: -16px; display: grid; gap: 0; padding: 10px 16px; background: var(--crema);
+.menu .sub { position: absolute; top: calc(100% + 10px); left: -16px; display: grid; gap: 0; padding: 10px 16px; background: var(--fondo);
   min-width: 150px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
 .has-sub.is-open .sub { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
 .menu .sub a { display: block; padding: 8px 0; }
@@ -120,7 +121,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   body:not(.home) .menu-btn { display: block; }
   body:not(.home) .menu {
-    position: absolute; top: 100%; right: -24px; padding: 14px 24px 18px; background: var(--crema); min-width: 210px;
+    position: absolute; top: 100%; right: -24px; padding: 14px 24px 18px; background: var(--fondo); min-width: 210px;
     opacity: 0; visibility: hidden; transform: translateY(-4px);
     transition: opacity .25s, transform .25s, visibility 0s .25s;
   }
@@ -442,10 +443,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* ---------- Móvil ---------- */
 @media (max-width: 899px) {
   :root { --gap: 12px; }
-  .site-head { background: var(--crema); padding-block: 14px; }
+  .site-head { background: var(--fondo); padding-block: 14px; }
   .js .home .wordmark { opacity: 1; visibility: visible; }
   .menu-btn { display: block; }
-  .menu { position: fixed; inset: 57px 0 0 0; background: var(--crema); overflow-y: auto; overscroll-behavior: contain;
+  .menu { position: fixed; inset: 57px 0 0 0; background: var(--fondo); overflow-y: auto; overscroll-behavior: contain;
     padding: 12px var(--m) 28px; display: none; }
   .menu-open, .menu-open body { overflow: hidden; }
   .menu.is-open { display: block; }
